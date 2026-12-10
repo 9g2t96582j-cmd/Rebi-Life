@@ -1,0 +1,19 @@
+{
+  "name": "Rebi Life – Meine Lebenszentrale",
+  "short_name": "Rebi Life",
+  "description": "Meine private Lebenszentrale für Alltag, Gesundheit, Sport und Tagebuch",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF8F7",
+  "theme_color": "#8F5A5A",
+  "lang": "de-CH",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

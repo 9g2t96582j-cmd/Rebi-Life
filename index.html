@@ -67,7 +67,7 @@ let db, vault=null, key=null, screen="home", errorMessage="",lastAction=Date.now
 async function database(){if(db)return db;return db=await new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function getStored(){const d=await database();return new Promise((resolve,reject)=>{const r=d.transaction(STORE,"readonly").objectStore(STORE).get(VAULT);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function putStored(value){const d=await database();return new Promise((resolve,reject)=>{const tx=d.transaction(STORE,"readwrite");tx.objectStore(STORE).put(value,VAULT);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
-const bytesToBase64=a=>btoa(String.fromCharCode(...a));
+const bytesToBase64=a=>{let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
 const base64ToBytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(password,salt){const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 let salt=null;
